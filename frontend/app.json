@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "ExpenseAI Pro",
+    "slug": "expense-ai-pro",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0a0a0f"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Used for voice expense input.",
+        "NSCameraUsageDescription": "Used for receipt scanning.",
+        "NSPhotoLibraryUsageDescription": "Used for receipt upload."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "package": "com.mmohssin.expenseaipro"
+    },
+    "plugins": [
+      "expo-av",
+      "expo-image-picker"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "830cbf28-298a-4516-a1b1-f35494746873"
+      }
+    }
+  }
+}
