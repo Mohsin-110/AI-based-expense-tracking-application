@@ -1,4 +1,4 @@
-// app/screens/AddExpenseScreen.js
+
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import {
   View, FlatList, StyleSheet, Alert,
@@ -59,7 +59,7 @@ export default function AddExpenseScreen({ navigation }) {
     const userMsg = { id: `u-${Date.now()}`, role: 'user', content: text, timestamp: new Date() };
     setMessages((prev) => [...prev, userMsg]);
   
-    // Check if user wants to export
+ 
     const lower = text.toLowerCase();
     const isExport = lower.includes('export') || lower.includes('download') ||
       lower.includes('excel') || lower.includes('csv') ||
@@ -70,7 +70,7 @@ export default function AddExpenseScreen({ navigation }) {
     if (isExport) {
       setIsTyping(true);
       try {
-        // Filter based on what user asked
+      
         let expensesToExport = expenses;
         const today = new Date().toISOString().split('T')[0];
         const monthStr = today.substring(0, 7);
@@ -87,7 +87,7 @@ export default function AddExpenseScreen({ navigation }) {
           return;
         }
   
-        // Determine export type
+       
         const title = lower.includes('today') ? "Today's Expense Report" :
           lower.includes('month') ? "Monthly Expense Report" : "All Expenses Report";
   
@@ -112,7 +112,7 @@ export default function AddExpenseScreen({ navigation }) {
       return;
     }
   
-    // Normal AI processing
+   
     setIsTyping(true);
     try {
       const result = await processMessage(text, expenses);
@@ -190,7 +190,7 @@ export default function AddExpenseScreen({ navigation }) {
   
       const asset = result.assets[0];
   
-      // Convert to JPEG (fixes iPhone HEIC photos)
+    
       const converted = await ImageManipulator.manipulateAsync(
         asset.uri,
         [],

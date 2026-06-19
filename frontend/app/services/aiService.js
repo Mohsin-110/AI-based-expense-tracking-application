@@ -1,11 +1,11 @@
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-haiku-4-5-20251001';
-const API_KEY = 'sk-ant-api03-m-u2kriwAA';
+const API_KEY = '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';
 
-// ── Paste your OpenAI key here for voice transcription ───────
+
 const OPENAI_API_KEY = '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'; // ← replace with your key
 
-// ── Retry with exponential backoff ──────────────────────────
+
 async function callClaudeWithRetry(systemPrompt, userMessage, maxTokens = 400, retries = 3) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
@@ -27,7 +27,6 @@ async function callClaudeWithRetry(systemPrompt, userMessage, maxTokens = 400, r
 
       const data = await response.json();
 
-      // Handle overloaded error — wait and retry
       if (!response.ok) {
         const errType = data?.error?.type;
         if ((errType === 'overloaded_error' || response.status === 529) && attempt < retries) {
@@ -47,7 +46,7 @@ async function callClaudeWithRetry(systemPrompt, userMessage, maxTokens = 400, r
   }
 }
 
-// ── System prompts ───────────────────────────────────────────
+
 const today = new Date().toISOString().split('T')[0];
 
 const EXTRACTION_SYSTEM = `You are an expense extraction assistant for a Pakistani user.
@@ -91,7 +90,7 @@ export async function chatReply(message, recentExpenses = []) {
     : '';
   return await callClaudeWithRetry(CHAT_SYSTEM, message + context, 300);
 }
-// ─── RECEIPT OCR USING CLAUDE VISION ─────────────────────────────────────────
+
 export async function scanReceiptWithClaude(base64Image, mimeType = 'image/jpeg') {
   const RECEIPT_SYSTEM = `You are a receipt scanning assistant for a Pakistani user.
 Analyze the receipt image and return ONLY valid JSON:
@@ -154,7 +153,7 @@ Return ONLY JSON. No markdown.`;
   return JSON.parse(clean);
 }
 
-// ── Claude: Main message processor ──────────────────────────
+
 export async function processMessage(message, allExpenses = []) {
   const lower = message.toLowerCase();
   const isSummaryQuery =
@@ -220,9 +219,7 @@ export async function transcribeAudio(audioUri) {
 }
 
 
-// ── Claude Vision: Extract expense from receipt image ────────
-// base64Image: base64 string of the image (from expo-image-picker)
-// mimeType: 'image/jpeg' or 'image/png'
+
 export async function extractFromReceiptImage(base64Image, mimeType = 'image/jpeg') {
   try {
     const today = new Date().toISOString().split('T')[0];

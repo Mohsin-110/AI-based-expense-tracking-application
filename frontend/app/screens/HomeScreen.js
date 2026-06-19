@@ -1,4 +1,4 @@
-// app/screens/HomeScreen.js
+
 import React, { useRef, useEffect } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
@@ -13,7 +13,7 @@ import {
   categoryColor, capitalize, groupByCategory,
 } from '../utils/helpers';
 
-// ─── COLORS ──────────────────────────────────────────────────────────────────
+
 const C = {
   bg:         '#F4F6FF',
   white:      '#FFFFFF',

@@ -1,4 +1,4 @@
-// app/screens/OnboardingScreen.js
+
 import React, { useState, useRef } from 'react';
 import {
   View, Text, StyleSheet, FlatList, Animated,
@@ -10,7 +10,7 @@ import { COLORS, RADIUS, SPACING } from '../utils/theme';
 
 const { width, height } = Dimensions.get('window');
 
-// ─── SLIDE DATA ──────────────────────────────────────────────────────────────
+
 const SLIDES = [
   {
     id: '1',
