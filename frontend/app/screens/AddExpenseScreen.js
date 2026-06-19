@@ -34,7 +34,7 @@ const C = {
 const WELCOME = {
   id: 'welcome',
   role: 'assistant',
-  content: '👋 Hi! I\'m your AI expense assistant.\n\nTry saying:\n• "Paid 500 for groceries today"\n• "Spent 2000 on rent"\n• "Show monthly summary"\n• "Export today\'s expenses as CSV"\n\nOr use 🎤 voice / 📎 receipt!',
+  content: ' Hi! I\'m your AI expense assistant.\n\nTry saying:\n• "Paid 500 for groceries today"\n• "Spent 2000 on rent"\n• "Show monthly summary"\n• "Export today\'s expenses as CSV"\n\nOr use 🎤 voice / 📎 receipt!',
   timestamp: new Date(),
 };
 
