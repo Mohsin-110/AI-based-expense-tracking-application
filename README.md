@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 💸 ExpenseAI Pro — Full Stack AI Expense Tracker
 
 A complete, production-ready AI-powered expense tracker with:
@@ -232,3 +233,6 @@ npx expo start --lan
 ---
 
 Built with ❤️ — ExpenseAI Pro v2.0
+=======
+# AI-based-expense-tracking-application
+>>>>>>> 9b669300cabb0f0c38f96d4c2417e51b52e091e1
