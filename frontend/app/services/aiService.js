@@ -1,9 +1,9 @@
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-haiku-4-5-20251001';
-const API_KEY = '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';
+const API_KEY = 'YOUR CLAUDE API KEY HERE';
 
 
-const OPENAI_API_KEY = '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'; // ← replace with your key
+const OPENAI_API_KEY = 'YOUR OPEN AI KeY'; // ← replace with your key
 
 
 async function callClaudeWithRetry(systemPrompt, userMessage, maxTokens = 400, retries = 3) {
