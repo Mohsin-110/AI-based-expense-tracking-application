@@ -1,4 +1,4 @@
-// app/screens/LoginScreen.js
+
 import React, { useState, useRef } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity,

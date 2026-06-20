@@ -1,4 +1,4 @@
-// app/context/AuthContext.js
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -9,7 +9,6 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Load saved session on app start
   useEffect(() => {
     (async () => {
       try {

@@ -1,4 +1,4 @@
-// app/components/ChatBubble.js
+
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { formatTime } from '../utils/helpers';
